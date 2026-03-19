@@ -132,6 +132,13 @@ def run_lammps():
     ], check=True)
 
 
+def run_lammps_viking():
+        subprocess.run([
+        "sbatch", "job.job"
+    ], check=True)
+
+
+
 
 import matplotlib.pyplot as plt
 import re
@@ -209,7 +216,7 @@ def rdf_reader(filename="rdf.rdf"):
 
 def md_rdf_generator(r, V, F):
     potential_writer(r, V, F)
-    run_lammps()
+    run_lammps_viking()
     r_md, g_r, label = rdf_reader(filename="rdf.rdf")
     return r_md, g_r
 
